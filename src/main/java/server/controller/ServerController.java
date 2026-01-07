@@ -21,6 +21,7 @@ public class ServerController {
     private Gson gson = new Gson();
     private UserDAO userDAO = new UserDAO();  // ⭐ Dùng UserDAO
     private RoomDAO roomDAO = new RoomDAO();
+    private RankingDAO rankingDAO = new RankingDAO();
     
 
     public void handleMessage(Player me, String line) {
@@ -214,6 +215,13 @@ public class ServerController {
                     availableRoom.addPlayer(me);
                 }
 
+                JsonObject playerPoints = new JsonObject();
+                for (Player p : availableRoom.getPlayers()) {
+                    Map<String, Object> stats = rankingDAO.getUserStats(p.getUserId());
+                    int points = stats != null ? (int) stats.get("currentPoints") : 0;
+                    playerPoints.addProperty(p.getName(), points);
+                }
+
                 // Gửi thông tin về
                 JsonObject quickPlayPayload = new JsonObject();
                 quickPlayPayload.addProperty("roomId", availableRoom.getId());
@@ -221,6 +229,7 @@ public class ServerController {
                 quickPlayPayload.addProperty("playerCount", availableRoom.getPlayers().size());
                 quickPlayPayload.addProperty("maxPlayers", availableRoom.getMaxPlayers()); // ⭐
                 quickPlayPayload.addProperty("isOwner", availableRoom.getOwner() == me);
+                quickPlayPayload.add("playerPoints", playerPoints); // ⭐ THÊM ĐIỂM
 
                 JsonArray playersArr = new JsonArray();
                 for (Player p : availableRoom.getPlayers()) {

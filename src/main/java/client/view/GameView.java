@@ -16,6 +16,7 @@ import javafx.geometry.Bounds;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class GameView {
 
@@ -747,6 +748,51 @@ public class GameView {
             System.out.println("🔘 Nút Chơi tiếp: " + !btnPlayAgain.isDisabled());
             System.out.println("🔘 Nút Thoát: " + !btnExitRoom.isDisabled());
         });
+    }
+
+    public void updatePlayerPoints(Map<String, Integer> playerPoints) {
+        if (playerPoints == null || playerPoints.isEmpty()) {
+            System.out.println("⚠️ Không có dữ liệu điểm!");
+            return;
+        }
+
+        System.out.println("🎯 Bắt đầu cập nhật điểm cho " + maxPlayers + " người chơi...");
+
+        String[] positions = {"p1", "p2", "p3", "p4"};
+
+        for (int serverIdx = 0; serverIdx < maxPlayers; serverIdx++) {
+            String posKey = positions[serverIdx];
+
+            if (!playerPoints.containsKey(posKey)) {
+                System.out.println("⚠️ Không tìm thấy điểm cho " + posKey);
+                continue;
+            }
+
+            int points = playerPoints.get(posKey);
+
+            // Tính displayIdx giống như updatePlayerCardCounts
+            int displayIdx;
+            if (maxPlayers == 2) {
+                int relativePos = (serverIdx - myIndex + maxPlayers) % maxPlayers;
+                displayIdx = (relativePos == 0) ? 0 : 2;
+            } else if (maxPlayers == 3) {
+                displayIdx = (serverIdx - myIndex + maxPlayers) % maxPlayers;
+            } else {
+                // maxPlayers == 4
+                displayIdx = (serverIdx - myIndex + 4) % 4;
+            }
+
+            // Cập nhật điểm cho PlayerBox
+            if (displayIdx >= 0 && displayIdx < players.length) {
+                players[displayIdx].updatePoints(points);
+                System.out.println("💰 Cập nhật " + posKey + " -> display[" + displayIdx +
+                        "]: " + points + " điểm");
+            } else {
+                System.out.println("⚠️ displayIdx không hợp lệ: " + displayIdx);
+            }
+        }
+
+        System.out.println("✅ Hoàn thành cập nhật điểm!");
     }
 
     // ⭐ TẠO KHUNG CHAT

@@ -28,15 +28,19 @@ public class NetworkClient {
 
     private void connect() {
         try {
-            socket = new Socket(host, port);
+            socket = new Socket();
+            socket.connect(new InetSocketAddress(host, port), 5000); // Timeout 5s
             out = new PrintWriter(socket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
 
-            // Thread lắng nghe main.java.server
+            System.out.println("✓ Đã kết nối đến server: " + host + ":" + port);
+
+            // Thread lắng nghe server
             new Thread(this::listen).start();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println("✗ Không thể kết nối đến " + host + ":" + port);
+            throw new RuntimeException("Kết nối thất bại: " + e.getMessage(), e);
         }
     }
 

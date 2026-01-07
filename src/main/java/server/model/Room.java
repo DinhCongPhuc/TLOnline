@@ -2,6 +2,7 @@
 
     import com.google.gson.*;
     import main.java.server.database.DatabaseConnection;
+    import main.java.server.database.RankingDAO;
 
     import java.sql.*;
     import java.util.*;
@@ -163,10 +164,24 @@
 
             List<Player> playerList = new ArrayList<>(players);
 
-            // ⭐ SỬA: DÙNG playerCount THỰC TẾ, KHÔNG HARD-CODE 4
             if (playerList.size() < 2) {
                 System.out.println("❌ Không đủ người chơi!");
                 return;
+            }
+
+            // ⭐ LẤY ĐIỂM TỪ DATABASE
+            RankingDAO rankingDAO = new RankingDAO();
+            JsonObject playerPoints = new JsonObject();
+
+            for (int i = 0; i < playerCount; i++) {
+                Player p = playerList.get(i);
+                Map<String, Object> stats = rankingDAO.getUserStats(p.getUserId());
+                int points = stats != null ? (int) stats.get("currentPoints") : 0;
+
+                String position = "p" + (i + 1);
+                playerPoints.addProperty(position, points);
+
+                System.out.println("🎯 " + p.getName() + " (" + position + "): " + points + " điểm");
             }
 
             // Tạo handSizes chung
@@ -185,7 +200,7 @@
                 JsonObject payload = new JsonObject();
                 payload.addProperty("position", myPos);
                 payload.addProperty("firstPlayerId", game.getCurrentPlayerPosition());
-                payload.addProperty("playersCount", playerCount); // ⭐ THÊM
+                payload.addProperty("playersCount", playerCount);
 
                 JsonArray myCards = new JsonArray();
                 p.getHand().forEach(c -> myCards.add(c.getCode()));
@@ -197,8 +212,13 @@
 
                 payload.add("handSizes", handSizes);
 
+                // ⭐ THÊM ĐIỂM VÀO PAYLOAD
+                payload.add("playerPoints", playerPoints);
+
                 sendToPlayer(p, "GAME_START", payload);
-                System.out.println("✉️  Gửi GAME_START cho " + p.getName() + ": " + p.getHand().size() + " lá");
+                System.out.println("✉️  Gửi GAME_START cho " + p.getName() + ": " +
+                        p.getHand().size() + " lá, điểm: " +
+                        playerPoints.get(myPos).getAsInt());
             }
 
             // Gửi GAME_STATE đầu tiên

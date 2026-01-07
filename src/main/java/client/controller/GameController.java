@@ -10,7 +10,9 @@ import javafx.application.Platform;
 import main.java.server.model.Card;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GameController {
     private final NetworkClient client;
@@ -30,6 +32,7 @@ public class GameController {
     private String ownerName = "";
     private String currentRoomId = null;
     private int maxPlayers = 4;
+    private final Map<String, Integer> playerPoints = new HashMap<>();
 //    private boolean hasGameStarted = false; // THÊM DÒNG NÀY
 
     public GameController(NetworkClient client, AppController app, JsonObject payload) {
@@ -103,18 +106,17 @@ public class GameController {
         displayOrder.clear();
         selectedCards.clear();
         playerNames.clear();
+        playerPoints.clear(); // ⭐ XÓA ĐIỂM CŨ
 
         // Nhận bài của mình
         JsonArray cardsArr = payload.getAsJsonArray("yourCards");
         for (int i = 0; i < cardsArr.size(); i++) {
             myHand.add(cardsArr.get(i).getAsString());
         }
-        // ⭐ TỰ ĐỘNG SẮP BÀI NGAY KHI BẮT ĐẦU
         displayOrder.addAll(myHand);
-        sortDisplayOrder(); // ⭐ TỰ ĐỘNG SẮP
+        sortDisplayOrder();
 
         System.out.println("🎴 Tôi nhận được " + myHand.size() + " lá bài: " + myHand);
-
 
         // Danh sách người chơi
         JsonArray namesArr = payload.getAsJsonArray("playerNames");
@@ -122,33 +124,48 @@ public class GameController {
             playerNames.add(namesArr.get(i).getAsString());
         }
 
+        // ⭐ NHẬN ĐIỂM TỪ SERVER
+        if (payload.has("playerPoints")) {
+            JsonObject points = payload.getAsJsonObject("playerPoints");
+            for (String key : points.keySet()) {
+                int pointValue = points.get(key).getAsInt();
+                playerPoints.put(key, pointValue);
+                System.out.println("💰 Điểm " + key + ": " + pointValue);
+            }
+        } else {
+            System.out.println("⚠️ Không nhận được điểm từ server!");
+        }
+
         myPosition = payload.get("position").getAsString();
-        currentPlayerId = payload.get("firstPlayerId").getAsString(); // Người đánh đầu tiên
+        currentPlayerId = payload.get("firstPlayerId").getAsString();
 
         int playersCount = payload.has("playersCount") ?
                 payload.get("playersCount").getAsInt() :
                 playerNames.size();
 
         Platform.runLater(() -> {
-
-//            displayOrder.addAll(myHand);
-
-            // SẮP MẶC ĐỊNH THEO THỨ TỰ ĐẸP (giống Zing)
-//            sortDisplayOrder(); // gọi sắp tự động lần đầu
             view.setPlayersAndMyPosition(playerNames, myPosition);
             view.highlightCurrentPlayer(currentPlayerId);
-            view.setHand(displayOrder);  // ← DÙNG displayOrder, KHÔNG DÙNG myHand
+            view.setHand(displayOrder);
 
             JsonObject initialHandSizes = new JsonObject();
             if (payload.has("handSizes")) {
                 initialHandSizes = payload.getAsJsonObject("handSizes");
             } else {
-                // Không thì dùng số bài trên tay mình
                 for (int i = 1; i <= playersCount; i++) {
                     initialHandSizes.addProperty("p" + i, myHand.size());
                 }
             }
             view.updatePlayerCardCounts(initialHandSizes);
+
+            // ⭐ CẬP NHẬT ĐIỂM CHO VIEW
+            if (!playerPoints.isEmpty()) {
+                view.updatePlayerPoints(playerPoints);
+                System.out.println("✅ Đã cập nhật điểm cho UI!");
+            } else {
+                System.out.println("⚠️ Không có điểm để cập nhật!");
+            }
+
             view.hideGameOverScreen();
             System.out.println("✅ UI đã sẵn sàng - " + myHand.size() + " lá trên tay");
         });
@@ -559,5 +576,8 @@ public class GameController {
             view.hideQuickPlayOverlay();
         }
         client.send("START_GAME", new JsonObject());
+    }
+    public Map<String, Integer> getPlayerPoints() {
+        return playerPoints;
     }
 }
