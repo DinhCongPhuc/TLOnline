@@ -1,0 +1,396 @@
+/* ============================================
+   GAME TIẾN LÊN ONLINE - PREMIUM DESIGN
+   JavaFX 100% Compatible • No Errors
+   ============================================ */
+
+/* ---------- ROOT BACKGROUND ---------- */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-background-color: #0a3d29;
+}
+
+.game-root {
+    -fx-background-image: linear-gradient(135deg, #0a4d2e 0%, #063320 50%, #041f15 100%);
+}
+
+/* ---------- PLAYER BOX ---------- */
+/* ⭐ CẬP NHẬT PLAYER BOX ĐỂ KHÔNG BỊ TRÀN RA NGOÀI */
+.player-box {
+    -fx-background-color: rgba(20, 40, 30, 0.85);
+    -fx-background-radius: 18;
+    -fx-padding: 12;
+    -fx-min-width: 120;
+    -fx-max-width: 140;
+    -fx-min-height: 100;
+    -fx-max-height: 180;
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-radius: 18;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 18, 0.4, 0, 8);
+}
+
+.player-box:hover {
+    -fx-background-color: rgba(25, 50, 35, 0.9);
+    -fx-border-color: rgba(16, 185, 129, 0.5);
+}
+
+/* Player box khi đến lượt - NEON GLOW */
+.player-box.my-turn {
+    -fx-border-color: #10b981;
+    -fx-border-width: 3;
+    -fx-background-color: rgba(16, 185, 129, 0.15);
+    -fx-effect: dropshadow(gaussian, #10b981, 35, 0.8, 0, 0);
+}
+/* ---------- HAND PANE (TAY BÀI) ---------- */
+.hand-pane {
+    -fx-background-color: rgba(10, 30, 20, 0.75);
+    -fx-background-radius: 32;
+    -fx-padding: 15 30 15 30;
+    -fx-border-color: rgba(16, 185, 129, 0.3);
+    -fx-border-width: 2.5;
+    -fx-border-radius: 32;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 25, 0.5, 0, 12);
+    -fx-min-height: 180;
+    -fx-pref-height: 200;
+    -fx-max-height: 220;
+    -fx-pref-width: 1400;
+}
+
+/* Khi đến lượt mình - TAY BÀI PHÁT SÁNG */
+.hand-pane.my-turn {
+    -fx-border-color: #00d2ff;
+    -fx-border-width: 3.5;
+
+}
+
+/* ---------- CARD NODE ---------- */
+.card {
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.15);
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 16, 0.5, 0, 10);
+}
+
+.card:hover {
+    -fx-border-color: rgba(16, 185, 129, 0.9);
+    -fx-border-width: 2.5;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.7), 28, 0.6, 0, 14);
+}
+
+.card.selected {
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 3.5;
+    -fx-effect: dropshadow(gaussian, #3b82f6, 40, 0.9, 0, 18);
+}
+
+/* ---------- CENTER PLAY AREA ---------- */
+.center-stack {
+    -fx-alignment: center;
+    -fx-padding: 25;
+}
+
+/* Card box ở giữa bàn */
+.center-card-box {
+    -fx-background-color: rgba(0, 0, 0, 0.3);
+    -fx-background-radius: 24;
+    -fx-padding: 25;
+    -fx-border-color: rgba(255, 255, 255, 0.15);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 15, 0.4, 0, 8);
+}
+
+#chatBtn {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-padding: 15;
+    -fx-background-radius: 50%;
+    -fx-cursor: hand;
+    -fx-min-width: 60;
+    -fx-min-height: 60;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.6), 20, 0.6, 0, 5);
+}
+
+#chatBtn:hover {
+    -fx-background-color: #2563eb;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.9), 28, 0.8, 0, 8);
+}
+
+#chatBtn:pressed {
+    -fx-background-color: #1d4ed8;
+    -fx-translate-y: 2;
+}
+
+/* ---------- BUTTONS ---------- */
+.button {
+    -fx-background-radius: 16;
+    -fx-padding: 12 22 12 22;
+    -fx-font-weight: bold;
+    -fx-font-size: 17px;
+    -fx-cursor: hand;
+    -fx-text-fill: white;
+    -fx-border-width: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 14, 0.4, 0, 7);
+}
+
+/* PLAY BUTTON - GREEN */
+#playBtn {
+    -fx-background-color: linear-gradient(to bottom, #10b981, #059669);
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 16 50 16 50;
+    -fx-background-radius: 40;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.7), 24, 0.6, 0, 10);
+}
+
+#playBtn:hover {
+    -fx-background-color: linear-gradient(to bottom, #059669, #047857);
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 1), 32, 0.8, 0, 14);
+}
+
+#playBtn:pressed {
+    -fx-background-color: linear-gradient(to bottom, #047857, #065f46);
+    -fx-translate-y: 2;
+}
+
+#playBtn:disabled {
+    -fx-opacity: 0.35;
+    -fx-cursor: default;
+}
+
+/* PASS BUTTON - RED */
+#passBtn {
+    -fx-background-color: linear-gradient(to bottom, #ef4444, #dc2626);
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-padding: 13 40 13 40;
+    -fx-background-radius: 35;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.6), 20, 0.5, 0, 8);
+}
+
+#passBtn:hover {
+    -fx-background-color: linear-gradient(to bottom, #dc2626, #b91c1c);
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.9), 28, 0.7, 0, 12);
+}
+
+#passBtn:pressed {
+    -fx-background-color: linear-gradient(to bottom, #b91c1c, #991b1b);
+    -fx-translate-y: 2;
+}
+
+#passBtn:disabled {
+    -fx-opacity: 0.35;
+    -fx-cursor: default;
+}
+
+/* SORT BUTTON - BLUE */
+#sortBtn {
+    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 30 12 30;
+    -fx-background-radius: 28;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.6), 18, 0.5, 0, 7);
+}
+
+#sortBtn:hover {
+    -fx-background-color: linear-gradient(to bottom, #2563eb, #1d4ed8);
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.9), 24, 0.7, 0, 10);
+}
+
+#sortBtn:pressed {
+    -fx-background-color: linear-gradient(to bottom, #1d4ed8, #1e40af);
+    -fx-translate-y: 2;
+}
+
+/* ---------- OVERLAYS ---------- */
+.overlay-background {
+    -fx-background-color: rgba(0, 0, 0, 0.88);
+}
+
+.overlay-content-box {
+    -fx-background-color: rgba(10, 40, 25, 0.96);
+    -fx-background-radius: 35;
+    -fx-padding: 70;
+    -fx-border-color: rgba(16, 185, 129, 0.7);
+    -fx-border-width: 4;
+    -fx-border-radius: 35;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.5), 50, 0.6, 0, 0);
+}
+
+/* Winner/Status labels */
+.winner-label {
+    -fx-font-size: 68px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fbbf24;
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.9), 30, 0.8, 0, 8);
+}
+
+.status-label {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ecfdf5;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.9), 16, 0.6, 0, 6);
+}
+
+.player-count-label {
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fbbf24;
+    -fx-background-color: rgba(251, 191, 36, 0.2);
+    -fx-background-radius: 22;
+    -fx-padding: 10 30 10 30;
+    -fx-border-color: rgba(251, 191, 36, 0.5);
+    -fx-border-width: 3;
+    -fx-border-radius: 22;
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.7), 25, 0.6, 0, 0);
+}
+
+/* ---------- SCROLLBAR ---------- */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: rgba(16, 185, 129, 0.6);
+    -fx-background-radius: 10;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: rgba(16, 185, 129, 0.85);
+}
+
+.scroll-bar .thumb:pressed {
+    -fx-background-color: rgba(16, 185, 129, 1);
+}
+
+.scroll-bar .track {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 10;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ---------- TEXT AREA ---------- */
+.text-area {
+    -fx-background-color: rgba(10, 30, 20, 0.7);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(255, 255, 255, 0.15);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 14;
+    -fx-text-fill: #ecfdf5;
+    -fx-font-size: 14px;
+}
+
+.text-area .content {
+    -fx-background-color: transparent;
+    -fx-padding: 10;
+}
+
+.text-area:focused {
+    -fx-border-color: rgba(16, 185, 129, 0.6);
+    -fx-border-width: 2.5;
+}
+
+/* ---------- LABELS ---------- */
+.label {
+    -fx-text-fill: #ecfdf5;
+}
+
+.player-name {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.9), 8, 0.5, 0, 3);
+}
+
+.player-count {
+    -fx-text-fill: #00d2ff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.status-text {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00e5ff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 8, 0.6, 0, 0);
+}
+
+/* ---------- CHAT BADGE ---------- */
+.chat-badge {
+    -fx-background-color: linear-gradient(to right, #ec4899, #8b5cf6);
+    -fx-text-fill: white;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 18;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.7), 14, 0.6, 0, 5);
+}
+
+/* ---------- ANIMATION HELPERS ---------- */
+.fade-in {
+    -fx-opacity: 1;
+}
+
+.fade-out {
+    -fx-opacity: 0;
+}
+
+/* ---------- RESPONSIVE ADJUSTMENTS ---------- */
+@media screen and (max-width: 900px) {
+    .player-box {
+        -fx-min-width: 110;
+        -fx-max-width: 130;
+        -fx-padding: 10;
+    }
+
+    .hand-pane {
+        -fx-padding: 15 25 15 25;
+        -fx-min-height: 160;
+        -fx-pref-height: 180;
+    }
+
+    #playBtn {
+        -fx-font-size: 19px;
+        -fx-padding: 14 40 14 40;
+    }
+
+    #passBtn {
+        -fx-font-size: 17px;
+        -fx-padding: 11 34 11 34;
+    }
+
+    #sortBtn {
+        -fx-font-size: 15px;
+        -fx-padding: 10 24 10 24;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .player-box {
+        -fx-min-width: 90;
+        -fx-max-width: 110;
+        -fx-padding: 8;
+    }
+
+    .hand-pane {
+        -fx-padding: 12 20 12 20;
+    }
+
+    .button {
+        -fx-font-size: 14px;
+        -fx-padding: 9 18 9 18;
+    }
+}
