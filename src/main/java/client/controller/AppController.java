@@ -80,8 +80,6 @@ public class AppController {
 
 
     // Chuyển tiếp các message từ main.java.server đến controller phù hợp
-    // ============ SỬA LẠI METHOD handleMessage() TRONG AppController.java ============
-
     private void handleMessage(JsonObject msg) {
         String type = msg.get("type").getAsString();
 

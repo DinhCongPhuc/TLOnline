@@ -9,7 +9,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) {
         // THAY ĐỔI "localhost" THÀNH ĐỊA CHỈ IP CỦA MÁY SERVER
-        NetworkClient client = new NetworkClient("192.168.1.34", 12345); // Thay IP này
+        NetworkClient client = new NetworkClient("172.26.8.48", 12345); // Thay IP này
         AppController appController = new AppController(stage, client);
         appController.showLogin();
     }
